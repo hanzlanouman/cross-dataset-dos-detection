@@ -1,0 +1,10 @@
+name: slowdos-rbf-py311
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - -r requirements-lock.txt
+      - -e .[dev]

@@ -1,0 +1,76 @@
+project_root: "."
+seed: 42
+
+paths:
+  source_csv: "data/CICIDS2017/MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv"
+  run_dir: "artifacts/runs/jcp-rbf-main"
+
+data:
+  target_labels:
+    - "BENIGN"
+    - "DoS slowloris"
+    - "DoS Slowhttptest"
+    - "DoS Hulk"
+    - "DoS GoldenEye"
+  excluded_labels:
+    - "Heartbleed"
+  duplicate_feature_columns:
+    - "Fwd Header Length.1"
+  expected_feature_count: 77
+  test_size: 0.20
+  smoke_samples_per_class: 120
+
+autoencoder:
+  latent_dim: 10
+  hidden_dims: [64, 32]
+  epochs: 50
+  batch_size: 64
+  learning_rate: 0.001
+  early_stopping_patience: 10
+  validation_size: 0.10
+  device: "auto"
+  num_workers: 2
+  pin_memory: true
+  encode_batch_size: 8192
+
+rbfnn:
+  centers: 2000
+  sigma: 1.5
+  regularization: 1.0e-8
+  kmeans_batch_size: 2048
+  rbf_batch_size: 4096
+  sensitivity_configs:
+    - [300, 10, 1.0e-4]
+    - [400, 100, 1.0e-4]
+    - [2000, 2000, 1.0e-8]
+
+random_forest:
+  n_estimators: [100, 200, 300]
+  max_depth: [10, 20, 30]
+  min_samples_split: [2, 4, 6]
+  cv_folds: 5
+  n_jobs: -1
+
+lightgbm:
+  num_leaves: [31, 63, 127]
+  learning_rate: [0.01, 0.05, 0.1]
+  reg_alpha: [0.0, 0.1, 0.5]
+  reg_lambda: [0.0, 0.1, 0.5]
+  cv_folds: 5
+  n_jobs: -1
+
+experiments:
+  cv_folds: 5
+  latent_dims: [5, 10, 15, 20]
+  tsne_sample_size: 5000
+  benchmark_repeats: 5
+  benchmark_batch_size: 1000
+
+paper_reference:
+  rbfnn_accuracy: 0.9827
+  rf_accuracy: 0.9943
+  lightgbm_accuracy: 0.9939
+  notes:
+    - "The paper reports 77-dimensional input compressed to a 10-dimensional latent vector in the methodology."
+    - "The paper later discusses a 15-dimensional latent representation, so this implementation reports sensitivity for both 10 and 15."
+    - "Exact RBFNN code, random seed, and sampled row indices were not published."
