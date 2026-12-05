@@ -1,5 +1,9 @@
 # Research evidence
 
+**Author** — Mazhar Shamraiz, MS Cybersecurity, Quaid-e-Azam University, Islamabad
+
+**Co-Author** — Hanzla Nouman
+
 The CSV and JSON files are selected snapshots of the completed research runs. SHA256.json records their exact bytes. Run `python scripts/supervisor_verify.py --evidence evidence` from the repository root to verify them without downloading data.
 
 | Manuscript item | Evidence |

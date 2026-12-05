@@ -9,6 +9,9 @@ import numpy as np
 import pandas as pd
 
 
+BYLINE = "Author — Mazhar Shamraiz, MS Cybersecurity, Quaid-e-Azam University, Islamabad\n\nCo-Author — Hanzla Nouman"
+
+
 def md_table(headers, rows):
     return "\n".join(
         "| " + " | ".join(map(str, row)) + " |" for row in [headers, ["---"] * len(headers), *rows]
@@ -117,7 +120,8 @@ def build(run, ext, dest):
     plt.close(fig)
 
     append("# Routing and compression for denial of service detection across three flow benchmarks")
-    append("Supervisor review manuscript  |  19 November 2026")
+    append(BYLINE)
+    append("Unpublished research manuscript  |  19 November 2026")
     append("## Abstract")
     append(
         f"A gateway can classify a flow as benign or forward it for attack classification. We ask whether it should make that decision before or after compressing 77 flow statistics into ten values. We compared the two processing orders on CICIDS2017 and CSE-CIC-IDS2018, keeping identical feature vectors in a common partition. Across five fits trained on both environments, routing before compression reduced forwarding from 94.8% to 43.9% on the 2017 holdout and from 81.6% to 32.2% on the 2018 holdout. Macro-F1 rose from 0.767 to 0.830 and from 0.937 to 0.975, respectively. Calibrating the gate per attack subtype also improved the weakest subtype’s forwarding recall, although most of that gain disappeared after removing a disputed label. We froze the prototype and tested {int(eb.n):,} supported records from the independent USB-IDS-1 release. Both compressed cascades forwarded over 99.8% of flows and scored about 0.013 macro-F1. A cascade sending raw features reached {usb_all.loc['Raw cascade', 'macro_f1']:.3f}, and a local decision tree reached {usb_all.loc['Local tree', 'macro_f1']:.3f}. The substantial CIC routing gains did not carry over to the independent acquisition."
@@ -501,6 +505,7 @@ def build(run, ext, dest):
     (dest / "Manuscript.md").write_text("\n\n".join(paper) + "\n", encoding="utf-8")
     appendix = [
         "# Numerical appendix",
+        BYLINE,
         "All CIC transfer values below are means across five fitted models on the balanced target holdout. Counts in USB rows describe one frozen model on the official external test file.",
         "## Per-class AE transfer recall",
         md_table(

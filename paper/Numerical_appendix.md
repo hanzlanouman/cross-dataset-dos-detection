@@ -1,5 +1,9 @@
 # Numerical appendix
 
+Author — Mazhar Shamraiz, MS Cybersecurity, Quaid-e-Azam University, Islamabad
+
+Co-Author — Hanzla Nouman
+
 All CIC transfer values below are means across five fitted models on the balanced target holdout. Counts in USB rows describe one frozen model on the official external test file.
 
 ## Per-class AE transfer recall

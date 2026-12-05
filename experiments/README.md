@@ -1,5 +1,9 @@
 # Reproduce the experiments
 
+**Author** — Mazhar Shamraiz, MS Cybersecurity, Quaid-e-Azam University, Islamabad
+
+**Co-Author** — Hanzla Nouman
+
 Run commands from the repository root. The published evidence can be verified with standard-library Python 3.11 on any platform. Model fitting and manuscript regeneration use the project's Windows x64 Python 3.11 environment and pinned package versions.
 
 | Experiment | Protocol and implementation | Saved evidence |

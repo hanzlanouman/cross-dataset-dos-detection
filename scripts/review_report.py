@@ -217,6 +217,10 @@ def report(out):
     plt.close(fig)
     content = f"""# Calibrating a DoS flow cascade across datasets with repeated feature vectors
 
+Author — Mazhar Shamraiz, MS Cybersecurity, Quaid-e-Azam University, Islamabad
+
+Co-Author — Hanzla Nouman
+
 ## Abstract
 
 An edge gateway can classify some flows as benign locally and forward the remainder for subtype classification. We evaluate how the choice of recall constraint affects this decision across two CIC collection environments. We assign identical feature vectors to a common partition, fit representations only on training records, and compare calibration on all attacks with calibration on each attack subtype. In a fixed-budget pooled autoencoder and random forest experiment on the natural-prevalence 2018 holdout, the smallest subtype gate recall averaged {a.worst_gate_recall:.3f} under aggregate calibration and {b.worst_gate_recall:.3f} under subtype calibration. The corresponding local fractions were {a.local:.3f} and {b.local:.3f}. We report both directional transfer results, matched-size pooling controls, a disputed-label sensitivity analysis and a measured localhost cascade. The study evaluates completed flow records in two benchmark environments.

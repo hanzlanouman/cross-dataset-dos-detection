@@ -16,8 +16,8 @@ from docx.shared import Inches, Pt, RGBColor
 def render(source, dest):
     doc = Document()
     doc.core_properties.title = source.read_text(encoding="utf-8").splitlines()[0].lstrip("# ")
-    doc.core_properties.author = "Research manuscript"
-    doc.core_properties.subject = "Supervisor review copy"
+    doc.core_properties.author = "Mazhar Shamraiz; Hanzla Nouman"
+    doc.core_properties.subject = "Research manuscript"
     section = doc.sections[0]
     section.page_width, section.page_height = Inches(8.5), Inches(11)
     section.left_margin = section.right_margin = Inches(0.85)
@@ -39,7 +39,7 @@ def render(source, dest):
         for border in prop.findall(qn("w:pBdr")):
             prop.remove(border)
     head = section.header.paragraphs[0]
-    rr = head.add_run("FLOW CLASSIFICATION     /     SUPERVISOR REVIEW")
+    rr = head.add_run("FLOW CLASSIFICATION     /     RESEARCH MANUSCRIPT")
     rr.font.name, rr.font.size, rr.font.color.rgb = "Calibri", Pt(8), RGBColor.from_string("495C68")
     foot = section.footer.paragraphs[0]
     foot.alignment = WD_ALIGN_PARAGRAPH.RIGHT

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this research artifact using the authors and title below."
+title: "Routing and compression for denial of service detection across three flow benchmarks"
+authors:
+  - given-names: Mazhar
+    family-names: Shamraiz
+    affiliation: "Quaid-e-Azam University, Islamabad"
+  - given-names: Hanzla
+    family-names: Nouman

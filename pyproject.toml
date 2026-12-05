@@ -4,6 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "slowdos-rbf"
+authors = [{name = "Mazhar Shamraiz"}, {name = "Hanzla Nouman"}]
 version = "0.1.0"
 description = "Reproduction pipeline for CICIDS2017 HTTP slow DoS detection with autoencoder features and RBFNN/RF/LightGBM classifiers."
 readme = "README.md"

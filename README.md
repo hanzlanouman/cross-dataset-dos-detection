@@ -1,5 +1,11 @@
 # Routing and compression for denial-of-service detection
 
+**Author** — Mazhar Shamraiz, MS Cybersecurity, Quaid-e-Azam University, Islamabad
+
+**Co-Author** — Hanzla Nouman
+
+[Citation metadata](CITATION.cff)
+
 Research manuscript and reproducible experiments on CICIDS2017, CSE-CIC-IDS2018 and USB-IDS-1. The study asks when a gateway should decide which flows to forward and how much classification accuracy it retains when it sends ten autoencoder features instead of 77 flow statistics.
 
 **Read the [manuscript](paper/Manuscript.pdf) or [numerical appendix](paper/Numerical_appendix.pdf).** Both are research drafts. The Markdown versions and figures are in [paper](paper/Manuscript.md).

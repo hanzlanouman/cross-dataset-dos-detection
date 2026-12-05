@@ -32,6 +32,7 @@ def render(folder):
         topMargin=42,
         bottomMargin=43,
         title="Calibrating a DoS flow cascade across datasets with repeated feature vectors",
+        author="Mazhar Shamraiz; Hanzla Nouman",
     )
     body = ParagraphStyle("body", fontName="Times-Roman", fontSize=10.5, leading=14, spaceAfter=7)
     h = ParagraphStyle(

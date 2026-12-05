@@ -1,6 +1,10 @@
 # Routing and compression for denial of service detection across three flow benchmarks
 
-Supervisor review manuscript  |  19 November 2026
+Author — Mazhar Shamraiz, MS Cybersecurity, Quaid-e-Azam University, Islamabad
+
+Co-Author — Hanzla Nouman
+
+Unpublished research manuscript  |  19 November 2026
 
 ## Abstract
 
