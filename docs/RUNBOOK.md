@@ -1,12 +1,11 @@
 # Runbook - baseline and extension development
 
-The canonical working directory is `C:\PCAP\ddos_paper`. The supported interpreter is Python
+Run these commands in the repository root. The supported interpreter is Python
 3.11 in the local `.venv/`; use the scripts below instead of the system Python 3.13.
 
 ## Setup and daily checks
 
 ```powershell
-cd C:\PCAP\ddos_paper
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 powershell -ExecutionPolicy Bypass -File scripts\run.ps1 doctor
 powershell -ExecutionPolicy Bypass -File scripts\test.ps1
@@ -21,7 +20,7 @@ Conda users can alternatively create the named environment from `environment.yml
 and runs from the repository root even when called from another directory. Example:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File C:\PCAP\ddos_paper\scripts\run.ps1 doctor
+powershell -ExecutionPolicy Bypass -File .\scripts\run.ps1 doctor
 ```
 
 `doctor` imports all required libraries, checks actual dataset sources for each loader, runs
@@ -35,6 +34,8 @@ powershell -ExecutionPolicy Bypass -File scripts\verify_base.ps1
 # Quicker repeat: dependencies, tests, and compatibility of all nine saved classifiers:
 powershell -ExecutionPolicy Bypass -File scripts\verify_base.ps1 -SkipPipeline
 ```
+
+This command requires the three real CIC inputs and complete fitted historical runs in `artifacts/runs/`. A fresh clone can verify the [tracked evidence](../evidence/README.md) immediately. To generate fitted historical runs after acquiring the inputs, use the full regeneration procedure below.
 
 The complete verification checks all three configurations, runs the tests, loads all nine saved
 classifiers and their autoencoders, compares stored accuracies, then trains fresh smoke pipelines
@@ -54,7 +55,7 @@ Smoke scores are operational checks, not full research results.
 | Cross-dataset matrix | both single-domain configs | `artifacts/runs/cross-eval/` |
 
 [REPORT.md](REPORT.md) and [COMPARISON.md](COMPARISON.md) describe the historical research results.
-The November setup preserves those files and results. Their scientific limitations are listed below.
+The November setup preserves those files and results. Their scientific limitations are listed below. For the revised experiments, see the [research workflow](../experiments/README.md).
 
 ## Full regeneration
 

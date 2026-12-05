@@ -1,4 +1,5 @@
 # Create an isolated Python 3.11 environment and install the tested dependency set.
+param([switch] $SkipDataCheck)
 . "$PSScriptRoot\common.ps1"
 Push-Location $ProjectRoot
 try {
@@ -30,7 +31,9 @@ try {
         Invoke-ProjectPython -PythonArguments @('-m', 'pip', 'install', '-e', '.[dev]')
     }
     Invoke-ProjectPython -PythonArguments @('-m', 'pip', 'check')
-    Invoke-ProjectPython -PythonArguments @('-m', 'slowdos_rbf.cli', 'doctor')
+    if (-not $SkipDataCheck) {
+        Invoke-ProjectPython -PythonArguments @('-m', 'slowdos_rbf.cli', 'doctor')
+    }
 } finally {
     Pop-Location
 }

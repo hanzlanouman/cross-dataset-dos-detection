@@ -1,0 +1,475 @@
+{
+  "runs": {
+    "cicids2017": {
+      "n_train": 21996,
+      "n_test": 5499,
+      "scaler_fit": "full_cleaned",
+      "scaler_clip": false,
+      "duplicate_feature_rows_beyond_first": 1786,
+      "unique_feature_label_rows_by_class": {
+        "BENIGN": 5450,
+        "DoS GoldenEye": 5496,
+        "DoS Hulk": 4432,
+        "DoS Slowhttptest": 5228,
+        "DoS slowloris": 5104
+      },
+      "test_rows_with_exact_feature_match_in_train": 388,
+      "test_rows_with_same_label_feature_match_in_train": 388,
+      "overlap_fraction": 0.07055828332424077,
+      "overlap_by_class": {
+        "BENIGN": 15,
+        "DoS GoldenEye": 1,
+        "DoS Hulk": 210,
+        "DoS Slowhttptest": 64,
+        "DoS slowloris": 98
+      },
+      "encoder_parameters": 7402,
+      "encoder_float32_bytes": 29608,
+      "full_ae_parameters": 14871,
+      "files_bytes": {
+        "ae_checkpoint": 63378,
+        "preprocess": 4621,
+        "edge_classifier": 907,
+        "cloud_rf": 4853009
+      },
+      "edge_operating_point_saved": {
+        "cascade_accuracy": 0.9869067103109657,
+        "cascade_macro_f1": 0.9869341536137011,
+        "compute_saved_fraction": 0.13347881432987818,
+        "edge_attack_recall": 0.9915889974994316,
+        "edge_false_positive_rate": 0.3663636363636364,
+        "escalation_rate": 0.8665211856701218,
+        "threshold": 0.2
+      },
+      "cascade_binary_attack_recall": 0.9888611047965447,
+      "cascade_attack_subtype_accuracy": 0.9859058877017504,
+      "benign_local_resolution": 0.6336363636363637,
+      "target_recall_met": true,
+      "natural_clean_counts": {
+        "BENIGN": 439683,
+        "DoS GoldenEye": 10293,
+        "DoS Hulk": 230124,
+        "DoS Slowhttptest": 5499,
+        "DoS slowloris": 5796
+      },
+      "slowhttptest_feature_diagnostics": {
+        "rows": 5499,
+        "destination_ports": {
+          "80.0": 5499
+        },
+        "zero_forward_packet_bytes_fraction": 0.5631933078741589,
+        "zero_backward_packet_bytes_fraction": 0.894708128750682
+      }
+    },
+    "cicids2018": {
+      "n_train": 43960,
+      "n_test": 10990,
+      "scaler_fit": "full_cleaned",
+      "scaler_clip": false,
+      "duplicate_feature_rows_beyond_first": 14230,
+      "unique_feature_label_rows_by_class": {
+        "BENIGN": 10744,
+        "DoS GoldenEye": 10980,
+        "DoS Hulk": 9239,
+        "DoS Slowhttptest": 45,
+        "DoS slowloris": 9712
+      },
+      "test_rows_with_exact_feature_match_in_train": 3075,
+      "test_rows_with_same_label_feature_match_in_train": 3075,
+      "overlap_fraction": 0.27979981801637854,
+      "overlap_by_class": {
+        "BENIGN": 65,
+        "DoS GoldenEye": 2,
+        "DoS Hulk": 501,
+        "DoS Slowhttptest": 2198,
+        "DoS slowloris": 309
+      },
+      "encoder_parameters": 7402,
+      "encoder_float32_bytes": 29608,
+      "full_ae_parameters": 14871,
+      "files_bytes": {
+        "ae_checkpoint": 63378,
+        "preprocess": 4621,
+        "edge_classifier": 907,
+        "cloud_rf": 3208337
+      },
+      "edge_operating_point_saved": {
+        "cascade_accuracy": 0.9744313011828936,
+        "cascade_macro_f1": 0.9745921261653328,
+        "compute_saved_fraction": 0.0996360327570519,
+        "edge_attack_recall": 0.9683803457688808,
+        "edge_false_positive_rate": 0.6282984531392175,
+        "escalation_rate": 0.9003639672429481,
+        "threshold": 0.05
+      },
+      "cascade_binary_attack_recall": 0.9683803457688808,
+      "cascade_attack_subtype_accuracy": 0.9680391264786169,
+      "benign_local_resolution": 0.37170154686078255,
+      "target_recall_met": false,
+      "natural_clean_counts": {
+        "BENIGN": 1434822,
+        "DoS GoldenEye": 41508,
+        "DoS Hulk": 461912,
+        "DoS Slowhttptest": 139890,
+        "DoS slowloris": 10990
+      },
+      "slowhttptest_feature_diagnostics": {
+        "rows": 10990,
+        "destination_ports": {
+          "21.0": 10990
+        },
+        "zero_forward_packet_bytes_fraction": 1.0,
+        "zero_backward_packet_bytes_fraction": 1.0
+      }
+    },
+    "cicids2017_2018_combined": {
+      "n_train": 43992,
+      "n_test": 10998,
+      "scaler_fit": "train_only",
+      "scaler_clip": false,
+      "duplicate_feature_rows_beyond_first": 8388,
+      "unique_feature_label_rows_by_class": {
+        "BENIGN": 10872,
+        "DoS GoldenEye": 10994,
+        "DoS Hulk": 9419,
+        "DoS Slowhttptest": 5269,
+        "DoS slowloris": 10049
+      },
+      "test_rows_with_exact_feature_match_in_train": 1853,
+      "test_rows_with_same_label_feature_match_in_train": 1853,
+      "overlap_fraction": 0.168485179123477,
+      "overlap_by_class": {
+        "BENIGN": 27,
+        "DoS GoldenEye": 1,
+        "DoS Hulk": 400,
+        "DoS Slowhttptest": 1171,
+        "DoS slowloris": 254
+      },
+      "encoder_parameters": 7402,
+      "encoder_float32_bytes": 29608,
+      "full_ae_parameters": 14871,
+      "files_bytes": {
+        "ae_checkpoint": 63378,
+        "preprocess": 4621,
+        "edge_classifier": 907,
+        "cloud_rf": 6929489
+      },
+      "edge_operating_point_saved": {
+        "cascade_accuracy": 0.9858156028368794,
+        "cascade_macro_f1": 0.9858988448505939,
+        "compute_saved_fraction": 0.10029096199308962,
+        "edge_attack_recall": 0.9865878608774722,
+        "edge_false_positive_rate": 0.5522727272727272,
+        "escalation_rate": 0.8997090380069104,
+        "threshold": 0.05
+      },
+      "cascade_binary_attack_recall": 0.9855649011138895,
+      "cascade_attack_subtype_accuracy": 0.9838599681745851,
+      "benign_local_resolution": 0.44772727272727275,
+      "target_recall_met": false,
+      "natural_clean_counts": {
+        "BENIGN": 1874505,
+        "DoS GoldenEye": 51801,
+        "DoS Hulk": 692036,
+        "DoS Slowhttptest": 145389,
+        "DoS slowloris": 16786
+      },
+      "slowhttptest_feature_diagnostics": {
+        "rows": 10998,
+        "destination_ports": {
+          "21.0": 5499,
+          "80.0": 5499
+        },
+        "zero_forward_packet_bytes_fraction": 0.7815966539370794,
+        "zero_backward_packet_bytes_fraction": 0.947354064375341
+      }
+    }
+  },
+  "cross_domain": [
+    {
+      "source": "cicids2017",
+      "target": "cicids2018",
+      "rows": 54950,
+      "rows_outside_source_scaler_range_fraction": 0.0,
+      "entries_outside_source_scaler_range_fraction": 0.0,
+      "global_min": 0.0,
+      "global_max": 1.0,
+      "top_features": [
+        {
+          "feature": "Idle Min",
+          "outside_fraction": 0.0
+        },
+        {
+          "feature": "Idle Max",
+          "outside_fraction": 0.0
+        },
+        {
+          "feature": "Idle Std",
+          "outside_fraction": 0.0
+        },
+        {
+          "feature": "Idle Mean",
+          "outside_fraction": 0.0
+        },
+        {
+          "feature": "Active Min",
+          "outside_fraction": 0.0
+        },
+        {
+          "feature": "Active Max",
+          "outside_fraction": 0.0
+        },
+        {
+          "feature": "Active Std",
+          "outside_fraction": 0.0
+        },
+        {
+          "feature": "Active Mean",
+          "outside_fraction": 0.0
+        },
+        {
+          "feature": "min_seg_size_forward",
+          "outside_fraction": 0.0
+        },
+        {
+          "feature": "act_data_pkt_fwd",
+          "outside_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "source": "cicids2018",
+      "target": "cicids2017",
+      "rows": 27495,
+      "rows_outside_source_scaler_range_fraction": 0.28143298781596654,
+      "entries_outside_source_scaler_range_fraction": 0.006024235811469854,
+      "global_min": -0.5,
+      "global_max": 5.051855564117432,
+      "top_features": [
+        {
+          "feature": "Bwd Packet Length Std",
+          "outside_fraction": 0.27350427350427353
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "outside_fraction": 0.07503182396799418
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "outside_fraction": 0.07503182396799418
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "outside_fraction": 0.031242044008001454
+        },
+        {
+          "feature": "Fwd Packet Length Min",
+          "outside_fraction": 0.0070921985815602835
+        },
+        {
+          "feature": "Bwd IAT Total",
+          "outside_fraction": 0.00047281323877068556
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "outside_fraction": 0.000436442989634479
+        },
+        {
+          "feature": "Flow IAT Max",
+          "outside_fraction": 0.00010911074740861975
+        },
+        {
+          "feature": "Idle Min",
+          "outside_fraction": 0.00010911074740861975
+        },
+        {
+          "feature": "Idle Max",
+          "outside_fraction": 0.00010911074740861975
+        }
+      ]
+    }
+  ],
+  "cross_metric_consistency": [
+    {
+      "train_domain": "cicids2017",
+      "test_domain": "cicids2017",
+      "model": "RBFNN",
+      "accuracy": 0.989088925259138,
+      "macro_f1": 0.9890777455572473,
+      "n_test": 5499,
+      "per_class_recall": {
+        "BENIGN": 0.9790909090909091,
+        "DoS GoldenEye": 1.0,
+        "DoS Hulk": 0.9936363636363637,
+        "DoS Slowhttptest": 0.9872727272727273,
+        "DoS slowloris": 0.9854545454545455
+      }
+    },
+    {
+      "train_domain": "cicids2017",
+      "test_domain": "cicids2017",
+      "model": "RandomForest",
+      "accuracy": 0.9927259501727587,
+      "macro_f1": 0.9927257702691502,
+      "n_test": 5499,
+      "per_class_recall": {
+        "BENIGN": 0.9890909090909091,
+        "DoS GoldenEye": 0.9990900818926297,
+        "DoS Hulk": 0.9954545454545455,
+        "DoS Slowhttptest": 0.9881818181818182,
+        "DoS slowloris": 0.9918181818181818
+      }
+    },
+    {
+      "train_domain": "cicids2017",
+      "test_domain": "cicids2017",
+      "model": "LightGBM",
+      "accuracy": 0.9921803964357155,
+      "macro_f1": 0.9921774289969594,
+      "n_test": 5499,
+      "per_class_recall": {
+        "BENIGN": 0.9854545454545455,
+        "DoS GoldenEye": 0.9990900818926297,
+        "DoS Hulk": 0.9945454545454545,
+        "DoS Slowhttptest": 0.99,
+        "DoS slowloris": 0.9918181818181818
+      }
+    },
+    {
+      "train_domain": "cicids2018",
+      "test_domain": "cicids2018",
+      "model": "RBFNN",
+      "accuracy": 0.9990900818926297,
+      "macro_f1": 0.999090038865918,
+      "n_test": 10990,
+      "per_class_recall": {
+        "BENIGN": 0.9986351228389445,
+        "DoS GoldenEye": 0.9968152866242038,
+        "DoS Hulk": 1.0,
+        "DoS Slowhttptest": 1.0,
+        "DoS slowloris": 1.0
+      }
+    },
+    {
+      "train_domain": "cicids2018",
+      "test_domain": "cicids2018",
+      "model": "RandomForest",
+      "accuracy": 0.9996360327570518,
+      "macro_f1": 0.9996360326299211,
+      "n_test": 10990,
+      "per_class_recall": {
+        "BENIGN": 1.0,
+        "DoS GoldenEye": 0.9986351228389445,
+        "DoS Hulk": 0.9995450409463148,
+        "DoS Slowhttptest": 1.0,
+        "DoS slowloris": 1.0
+      }
+    },
+    {
+      "train_domain": "cicids2018",
+      "test_domain": "cicids2018",
+      "model": "LightGBM",
+      "accuracy": 0.9996360327570518,
+      "macro_f1": 0.9996360326299211,
+      "n_test": 10990,
+      "per_class_recall": {
+        "BENIGN": 1.0,
+        "DoS GoldenEye": 0.9986351228389445,
+        "DoS Hulk": 0.9995450409463148,
+        "DoS Slowhttptest": 1.0,
+        "DoS slowloris": 1.0
+      }
+    },
+    {
+      "train_domain": "cicids2017",
+      "test_domain": "cicids2018",
+      "model": "RBFNN",
+      "accuracy": 0.7208371246587807,
+      "macro_f1": 0.7249532394650412,
+      "n_test": 54950,
+      "per_class_recall": {
+        "BENIGN": 0.892083712465878,
+        "DoS GoldenEye": 0.75950864422202,
+        "DoS Hulk": 0.9438580527752503,
+        "DoS Slowhttptest": 0.5012738853503185,
+        "DoS slowloris": 0.5074613284804368
+      }
+    },
+    {
+      "train_domain": "cicids2017",
+      "test_domain": "cicids2018",
+      "model": "RandomForest",
+      "accuracy": 0.49794358507734304,
+      "macro_f1": 0.45286726004863054,
+      "n_test": 54950,
+      "per_class_recall": {
+        "BENIGN": 0.9761601455868972,
+        "DoS GoldenEye": 0.3492265696087352,
+        "DoS Hulk": 0.21155595996360327,
+        "DoS Slowhttptest": 0.0,
+        "DoS slowloris": 0.9527752502274796
+      }
+    },
+    {
+      "train_domain": "cicids2017",
+      "test_domain": "cicids2018",
+      "model": "LightGBM",
+      "accuracy": 0.5208189262966333,
+      "macro_f1": 0.4819511925465341,
+      "n_test": 54950,
+      "per_class_recall": {
+        "BENIGN": 0.9666969972702457,
+        "DoS GoldenEye": 0.3491355777979982,
+        "DoS Hulk": 0.3061874431301183,
+        "DoS Slowhttptest": 0.0,
+        "DoS slowloris": 0.9820746132848044
+      }
+    },
+    {
+      "train_domain": "cicids2018",
+      "test_domain": "cicids2017",
+      "model": "RBFNN",
+      "accuracy": 0.5498817966903073,
+      "macro_f1": 0.4806679409025024,
+      "n_test": 27495,
+      "per_class_recall": {
+        "BENIGN": 0.872522276777596,
+        "DoS GoldenEye": 0.5160938352427714,
+        "DoS Hulk": 0.36479359883615203,
+        "DoS Slowhttptest": 0.0,
+        "DoS slowloris": 0.9959992725950173
+      }
+    },
+    {
+      "train_domain": "cicids2018",
+      "test_domain": "cicids2017",
+      "model": "RandomForest",
+      "accuracy": 0.4840516457537734,
+      "macro_f1": 0.39872276461004424,
+      "n_test": 27495,
+      "per_class_recall": {
+        "BENIGN": 0.9198036006546645,
+        "DoS GoldenEye": 0.30514639025277324,
+        "DoS Hulk": 0.20694671758501545,
+        "DoS Slowhttptest": 0.0,
+        "DoS slowloris": 0.9883615202764139
+      }
+    },
+    {
+      "train_domain": "cicids2018",
+      "test_domain": "cicids2017",
+      "model": "LightGBM",
+      "accuracy": 0.48063284233497,
+      "macro_f1": 0.409862957224878,
+      "n_test": 27495,
+      "per_class_recall": {
+        "BENIGN": 0.9036188397890526,
+        "DoS GoldenEye": 0.2975086379341699,
+        "DoS Hulk": 0.20531005637388616,
+        "DoS Slowhttptest": 0.0007274049827241316,
+        "DoS slowloris": 0.9959992725950173
+      }
+    }
+  ],
+  "historical_files_unchanged": 268
+}

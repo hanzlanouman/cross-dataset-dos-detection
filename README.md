@@ -1,104 +1,38 @@
-# CICIDS2017 Hybrid Autoencoder + RBFNN Reproduction
+# Routing and compression for denial-of-service detection
 
-## Current working setup (November 2026)
+Research manuscript and reproducible experiments on CICIDS2017, CSE-CIC-IDS2018 and USB-IDS-1. The study asks when a gateway should decide which flows to forward and how much classification accuracy it retains when it sends ten autoencoder features instead of 77 flow statistics.
 
-Use this `ddos_paper/` directory as the canonical project. The local `.venv/` contains Python 3.11
-and the GPU-enabled dependencies; the system Python is not the project interpreter.
+**Read the [manuscript](paper/Manuscript.pdf) or [numerical appendix](paper/Numerical_appendix.pdf).** Both are research drafts. The Markdown versions and figures are in [paper](paper/Manuscript.md).
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\run.ps1 doctor
-powershell -ExecutionPolicy Bypass -File scripts\test.ps1
-powershell -ExecutionPolicy Bypass -File scripts\verify_base.ps1
+## Findings
+
+| Evaluation | Late gate | Early gate | Outcome |
+| --- | ---: | ---: | --- |
+| CICIDS2017, fraction forwarded | 94.8% | 43.9% | Macro-F1 rose from 0.767 to 0.830 |
+| CSE-CIC-IDS2018, fraction forwarded | 81.6% | 32.2% | Macro-F1 rose from 0.937 to 0.975 |
+| USB-IDS-1, mean macro-F1 | 0.008 | 0.008 | The raw-feature cascade averaged 0.519 and the local tree 0.415 |
+
+CIC results average five fits on holdouts from two represented environments. The gate-placement comparison was exploratory. The USB evaluation used a separate collection with 542,923 eligible flows. Its five-seed follow-up measures fitting variability on that same collection. The deployment experiment measures a workstation client and server on localhost with completed flow records. [CIC routing scores](evidence/cic/routing.csv) · [Early-gate scores](evidence/cic/exploratory.csv) · [USB seed panel](evidence/usb/external_seed_panel.csv)
+
+## Verify a clone
+
+From the repository root, use Python 3.11. This check requires only the standard library. On Windows, `py -3.11` can replace `python`.
+
+```sh
+python scripts/supervisor_verify.py --evidence evidence
 ```
 
-For installation or repair: `powershell -ExecutionPolicy Bypass -File scripts\setup.ps1`.
-The exact tested packages are in `requirements-lock.txt`. Fresh validation writes to
-`artifacts/validation/` and checks that the historical results remain unchanged. See the updated
-[runbook](docs/RUNBOOK.md) for full commands and the evaluation limitations to address in the next
-extension. The sections below describe the existing research implementation and historical results.
+The verifier checks the evidence files against their SHA-256 manifest and reconstructs accuracy, macro-F1 and binary recall for 2,700 evaluations from the recorded confusion matrices. [Evidence guide](evidence/README.md)
 
+## Repository guide
 
-This repository reproduces:
+| Directory | Contents |
+| --- | --- |
+| [paper](paper/Manuscript.md) | Manuscript, appendix, PDFs and their figures |
+| [experiments](experiments/README.md) | Protocols, datasets, stage order and commands for reproducing the results |
+| [evidence](evidence/README.md) | Versioned aggregate results, input digests, schema and benchmark measurements |
+| [src/slowdos_rbf](src/slowdos_rbf) and [configs](configs) | Shared model and preprocessing code and historical reproduction configurations |
+| [scripts](scripts) and [tests](tests) | Windows/Python 3.11 entry points, study implementations and regression tests |
+| [docs](docs/RUNBOOK.md) | Historical pipeline operations, feature harmonization and baseline comparisons |
 
-Alrashid, Alwadi, and Al-Haija, "Hybrid-Pipeline-Based Detection and Classification of HTTP Slow Denial-of-Service Attacks Using Radial Basis Function Neural Networks", Journal of Cybersecurity and Privacy, 2026.
-
-The implementation uses the local CICIDS2017 CSV flow data under `data/`, with the primary source:
-
-```text
-data/CICIDS2017/MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv
-```
-
-The reproduction keeps the paper's method as the target: clean CICIDS2017 DoS flow features, drop `Heartbleed`, balance five classes by random downsampling, min-max normalize, train an autoencoder, classify latent features with RBFNN, Random Forest, and LightGBM, then generate paper-style figures and tables.
-
-## Setup
-
-```powershell
-conda env create -f environment.yml
-conda activate slowdos-rbf-py311
-slowdos-rbf doctor
-```
-
-If the environment already exists:
-
-```powershell
-conda env update -f environment.yml --prune
-conda activate slowdos-rbf-py311
-```
-
-## Full Reproduction
-
-```powershell
-slowdos-rbf run-all --config configs/jcp_rbf.yaml
-```
-
-Main output:
-
-```text
-artifacts/runs/jcp-rbf-main/reports/reproduction_report.md
-artifacts/runs/jcp-rbf-main/figures/
-artifacts/runs/jcp-rbf-main/tables/
-artifacts/runs/jcp-rbf-main/models/
-```
-
-## Step-by-Step Commands
-
-```powershell
-slowdos-rbf prepare-data --config configs/jcp_rbf.yaml
-slowdos-rbf train-autoencoder --config configs/jcp_rbf.yaml
-slowdos-rbf train-classifiers --config configs/jcp_rbf.yaml
-slowdos-rbf run-cross-validation --config configs/jcp_rbf.yaml
-slowdos-rbf run-sensitivity --config configs/jcp_rbf.yaml
-slowdos-rbf benchmark-runtime --config configs/jcp_rbf.yaml
-slowdos-rbf build-report --config configs/jcp_rbf.yaml
-```
-
-Detailed runbook (both tracks): [docs/RUNBOOK.md](docs/RUNBOOK.md).
-Full write-up with all results and figures: [docs/REPORT.md](docs/REPORT.md).
-
-For a fast end-to-end validation:
-
-```powershell
-slowdos-rbf run-all --config configs/jcp_rbf.yaml --smoke
-```
-
-## Reproduction Boundary
-
-The paper does not publish source code, random seeds, exact sampled row indices, or the exact RBFNN implementation. This project therefore targets method-faithful reproduction rather than metric chasing. The report explicitly records any known ambiguity, including the paper's 10-vs-15 latent-dimension inconsistency.
-
-## Extension (Master's contribution)
-
-Track 1 above (CICIDS2017) stays frozen as the reproduction. Track 2 adds — without touching it — a three-part contribution on the same HTTP slow-DoS threat model:
-
-1. **Cross-dataset generalization (RQ2)** — CICIDS2017 ↔ CSE-CIC-IDS2018 on a harmonized 77-feature space. The training domain's scaler + autoencoder are frozen and applied to the target (never refit), yielding a 4-way × 3-model matrix. In-domain ≈ 0.99; **cross-domain macro-F1 falls to 0.40–0.72** (quantified distribution shift).
-2. **Combined-domain robustness (RQ3)** — training on harmonized 2017 + 2018 data **raises worst-domain macro-F1 from ≈ 0.38–0.74 to ≈ 0.99**, in a leakage-free controlled ablation.
-3. **Edge-layer cascade (RQ4)** — a tiny binary edge detector filters traffic at the gateway and escalates only suspected attacks to the heavy multiclass cloud model; the edge stage is ≈ 35–52× faster and ≈ 3,500× smaller while keeping ≥ 0.97 attack recall.
-
-Produce everything with one command:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\produce_results.ps1
-```
-
-Or the individual stages — see [docs/RUNBOOK.md](docs/RUNBOOK.md) §3. Full write-up with all results and figures: [docs/REPORT.md](docs/REPORT.md); score-by-score baseline-vs-extension comparison: [docs/COMPARISON.md](docs/COMPARISON.md); verified 2018 harmonization map: [docs/cicids2018_schema.md](docs/cicids2018_schema.md).
-
-> **Environment note:** numerics run on an **OpenBLAS** backend. The env originally shipped a broken Intel MKL runtime (`mkl_rt.3.dll` → `OSError 0xc06d007f`); switching BLAS to OpenBLAS resolves it (see RUNBOOK §0). Track 1 arrays remain byte-identical to the original run.
+Training reads publisher data from `data/` and generates arrays, fitted models, local reports and logs under `artifacts/`. Git tracks the selected research evidence under `evidence/`. See the [experiment guide](experiments/README.md) for input acquisition, model fitting and regenerating the manuscript tables.

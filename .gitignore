@@ -4,16 +4,25 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-artifacts/runs/*
-!artifacts/runs/.gitkeep
+/artifacts/*
+!/artifacts/runs/
+/artifacts/runs/*
+!/artifacts/runs/.gitkeep
 
 .env
 .venv
 .venv/
 .test-tmp/
-artifacts/validation/
-artifacts/*.log
-data/
+/data/
+/.vscode/
+/docs/extension/
+/docs/paper/
+/scripts/supervisor_package.py
+.env.*
+!.env.example
+*.zip
+*.partial
+*.download
 *.pt
 *.joblib
 *.npy

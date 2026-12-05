@@ -1,0 +1,724 @@
+{
+  "cells": [
+    {
+      "accuracy": 0.989088925259138,
+      "confusion_matrix": [
+        [
+          1077,
+          7,
+          11,
+          2,
+          3
+        ],
+        [
+          0,
+          1099,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          1093,
+          2,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          1086,
+          6
+        ],
+        [
+          6,
+          2,
+          0,
+          8,
+          1084
+        ]
+      ],
+      "eval_split": "held-out test split",
+      "macro_f1": 0.9890777455572473,
+      "model": "RBFNN",
+      "n_test": 5499,
+      "per_class_recall": {
+        "BENIGN": 0.9790909090909091,
+        "DoS GoldenEye": 1.0,
+        "DoS Hulk": 0.9936363636363637,
+        "DoS Slowhttptest": 0.9872727272727273,
+        "DoS slowloris": 0.9854545454545455
+      },
+      "recall::BENIGN": 0.9790909090909091,
+      "recall::DoS GoldenEye": 1.0,
+      "recall::DoS Hulk": 0.9936363636363637,
+      "recall::DoS Slowhttptest": 0.9872727272727273,
+      "recall::DoS slowloris": 0.9854545454545455,
+      "test_domain": "cicids2017",
+      "train_domain": "cicids2017",
+      "weighted_f1": 0.9890768285610668
+    },
+    {
+      "accuracy": 0.9927259501727587,
+      "confusion_matrix": [
+        [
+          1088,
+          3,
+          4,
+          4,
+          1
+        ],
+        [
+          0,
+          1098,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          1095,
+          0,
+          0
+        ],
+        [
+          5,
+          1,
+          0,
+          1087,
+          7
+        ],
+        [
+          5,
+          0,
+          0,
+          4,
+          1091
+        ]
+      ],
+      "eval_split": "held-out test split",
+      "macro_f1": 0.9927257702691502,
+      "model": "RandomForest",
+      "n_test": 5499,
+      "per_class_recall": {
+        "BENIGN": 0.9890909090909091,
+        "DoS GoldenEye": 0.9990900818926297,
+        "DoS Hulk": 0.9954545454545455,
+        "DoS Slowhttptest": 0.9881818181818182,
+        "DoS slowloris": 0.9918181818181818
+      },
+      "recall::BENIGN": 0.9890909090909091,
+      "recall::DoS GoldenEye": 0.9990900818926297,
+      "recall::DoS Hulk": 0.9954545454545455,
+      "recall::DoS Slowhttptest": 0.9881818181818182,
+      "recall::DoS slowloris": 0.9918181818181818,
+      "test_domain": "cicids2017",
+      "train_domain": "cicids2017",
+      "weighted_f1": 0.9927248605519203
+    },
+    {
+      "accuracy": 0.9921803964357155,
+      "confusion_matrix": [
+        [
+          1084,
+          6,
+          5,
+          4,
+          1
+        ],
+        [
+          1,
+          1098,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          1094,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          1089,
+          8
+        ],
+        [
+          4,
+          0,
+          0,
+          5,
+          1091
+        ]
+      ],
+      "eval_split": "held-out test split",
+      "macro_f1": 0.9921774289969594,
+      "model": "LightGBM",
+      "n_test": 5499,
+      "per_class_recall": {
+        "BENIGN": 0.9854545454545455,
+        "DoS GoldenEye": 0.9990900818926297,
+        "DoS Hulk": 0.9945454545454545,
+        "DoS Slowhttptest": 0.99,
+        "DoS slowloris": 0.9918181818181818
+      },
+      "recall::BENIGN": 0.9854545454545455,
+      "recall::DoS GoldenEye": 0.9990900818926297,
+      "recall::DoS Hulk": 0.9945454545454545,
+      "recall::DoS Slowhttptest": 0.99,
+      "recall::DoS slowloris": 0.9918181818181818,
+      "test_domain": "cicids2017",
+      "train_domain": "cicids2017",
+      "weighted_f1": 0.9921766665297949
+    },
+    {
+      "accuracy": 0.9990900818926297,
+      "confusion_matrix": [
+        [
+          2195,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          2191,
+          1,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          2198,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2198,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2198
+        ]
+      ],
+      "eval_split": "held-out test split",
+      "macro_f1": 0.999090038865918,
+      "model": "RBFNN",
+      "n_test": 10990,
+      "per_class_recall": {
+        "BENIGN": 0.9986351228389445,
+        "DoS GoldenEye": 0.9968152866242038,
+        "DoS Hulk": 1.0,
+        "DoS Slowhttptest": 1.0,
+        "DoS slowloris": 1.0
+      },
+      "recall::BENIGN": 0.9986351228389445,
+      "recall::DoS GoldenEye": 0.9968152866242038,
+      "recall::DoS Hulk": 1.0,
+      "recall::DoS Slowhttptest": 1.0,
+      "recall::DoS slowloris": 1.0,
+      "test_domain": "cicids2018",
+      "train_domain": "cicids2018",
+      "weighted_f1": 0.9990900388659179
+    },
+    {
+      "accuracy": 0.9996360327570518,
+      "confusion_matrix": [
+        [
+          2198,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2195,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          2197,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2198,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2198
+        ]
+      ],
+      "eval_split": "held-out test split",
+      "macro_f1": 0.9996360326299211,
+      "model": "RandomForest",
+      "n_test": 10990,
+      "per_class_recall": {
+        "BENIGN": 1.0,
+        "DoS GoldenEye": 0.9986351228389445,
+        "DoS Hulk": 0.9995450409463148,
+        "DoS Slowhttptest": 1.0,
+        "DoS slowloris": 1.0
+      },
+      "recall::BENIGN": 1.0,
+      "recall::DoS GoldenEye": 0.9986351228389445,
+      "recall::DoS Hulk": 0.9995450409463148,
+      "recall::DoS Slowhttptest": 1.0,
+      "recall::DoS slowloris": 1.0,
+      "test_domain": "cicids2018",
+      "train_domain": "cicids2018",
+      "weighted_f1": 0.9996360326299212
+    },
+    {
+      "accuracy": 0.9996360327570518,
+      "confusion_matrix": [
+        [
+          2198,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2195,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          2197,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2198,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2198
+        ]
+      ],
+      "eval_split": "held-out test split",
+      "macro_f1": 0.9996360326299211,
+      "model": "LightGBM",
+      "n_test": 10990,
+      "per_class_recall": {
+        "BENIGN": 1.0,
+        "DoS GoldenEye": 0.9986351228389445,
+        "DoS Hulk": 0.9995450409463148,
+        "DoS Slowhttptest": 1.0,
+        "DoS slowloris": 1.0
+      },
+      "recall::BENIGN": 1.0,
+      "recall::DoS GoldenEye": 0.9986351228389445,
+      "recall::DoS Hulk": 0.9995450409463148,
+      "recall::DoS Slowhttptest": 1.0,
+      "recall::DoS slowloris": 1.0,
+      "test_domain": "cicids2018",
+      "train_domain": "cicids2018",
+      "weighted_f1": 0.9996360326299212
+    },
+    {
+      "accuracy": 0.7208371246587807,
+      "confusion_matrix": [
+        [
+          9804,
+          94,
+          1064,
+          9,
+          19
+        ],
+        [
+          2624,
+          8347,
+          3,
+          16,
+          0
+        ],
+        [
+          616,
+          0,
+          10373,
+          0,
+          1
+        ],
+        [
+          5481,
+          0,
+          0,
+          5509,
+          0
+        ],
+        [
+          869,
+          0,
+          4,
+          4540,
+          5577
+        ]
+      ],
+      "eval_split": "full target balanced set (frozen train scaler)",
+      "macro_f1": 0.7249532394650412,
+      "model": "RBFNN",
+      "n_test": 54950,
+      "per_class_recall": {
+        "BENIGN": 0.892083712465878,
+        "DoS GoldenEye": 0.75950864422202,
+        "DoS Hulk": 0.9438580527752503,
+        "DoS Slowhttptest": 0.5012738853503185,
+        "DoS slowloris": 0.5074613284804368
+      },
+      "recall::BENIGN": 0.892083712465878,
+      "recall::DoS GoldenEye": 0.75950864422202,
+      "recall::DoS Hulk": 0.9438580527752503,
+      "recall::DoS Slowhttptest": 0.5012738853503185,
+      "recall::DoS slowloris": 0.5074613284804368,
+      "test_domain": "cicids2018",
+      "train_domain": "cicids2017",
+      "weighted_f1": 0.7249532394650412
+    },
+    {
+      "accuracy": 0.49794358507734304,
+      "confusion_matrix": [
+        [
+          10728,
+          205,
+          45,
+          3,
+          9
+        ],
+        [
+          7137,
+          3838,
+          0,
+          15,
+          0
+        ],
+        [
+          8453,
+          8,
+          2325,
+          0,
+          204
+        ],
+        [
+          10990,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          497,
+          0,
+          0,
+          22,
+          10471
+        ]
+      ],
+      "eval_split": "full target balanced set (frozen train scaler)",
+      "macro_f1": 0.45286726004863054,
+      "model": "RandomForest",
+      "n_test": 54950,
+      "per_class_recall": {
+        "BENIGN": 0.9761601455868972,
+        "DoS GoldenEye": 0.3492265696087352,
+        "DoS Hulk": 0.21155595996360327,
+        "DoS Slowhttptest": 0.0,
+        "DoS slowloris": 0.9527752502274796
+      },
+      "recall::BENIGN": 0.9761601455868972,
+      "recall::DoS GoldenEye": 0.3492265696087352,
+      "recall::DoS Hulk": 0.21155595996360327,
+      "recall::DoS Slowhttptest": 0.0,
+      "recall::DoS slowloris": 0.9527752502274796,
+      "test_domain": "cicids2018",
+      "train_domain": "cicids2017",
+      "weighted_f1": 0.4528672600486305
+    },
+    {
+      "accuracy": 0.5208189262966333,
+      "confusion_matrix": [
+        [
+          10624,
+          205,
+          61,
+          3,
+          97
+        ],
+        [
+          7138,
+          3837,
+          0,
+          14,
+          1
+        ],
+        [
+          7587,
+          32,
+          3365,
+          1,
+          5
+        ],
+        [
+          10990,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          185,
+          0,
+          0,
+          12,
+          10793
+        ]
+      ],
+      "eval_split": "full target balanced set (frozen train scaler)",
+      "macro_f1": 0.4819511925465341,
+      "model": "LightGBM",
+      "n_test": 54950,
+      "per_class_recall": {
+        "BENIGN": 0.9666969972702457,
+        "DoS GoldenEye": 0.3491355777979982,
+        "DoS Hulk": 0.3061874431301183,
+        "DoS Slowhttptest": 0.0,
+        "DoS slowloris": 0.9820746132848044
+      },
+      "recall::BENIGN": 0.9666969972702457,
+      "recall::DoS GoldenEye": 0.3491355777979982,
+      "recall::DoS Hulk": 0.3061874431301183,
+      "recall::DoS Slowhttptest": 0.0,
+      "recall::DoS slowloris": 0.9820746132848044,
+      "test_domain": "cicids2018",
+      "train_domain": "cicids2017",
+      "weighted_f1": 0.4819511925465341
+    },
+    {
+      "accuracy": 0.5498817966903073,
+      "confusion_matrix": [
+        [
+          4798,
+          310,
+          130,
+          1,
+          260
+        ],
+        [
+          2374,
+          2838,
+          250,
+          0,
+          37
+        ],
+        [
+          3183,
+          103,
+          2006,
+          0,
+          207
+        ],
+        [
+          247,
+          101,
+          3,
+          0,
+          5148
+        ],
+        [
+          7,
+          12,
+          3,
+          0,
+          5477
+        ]
+      ],
+      "eval_split": "full target balanced set (frozen train scaler)",
+      "macro_f1": 0.4806679409025024,
+      "model": "RBFNN",
+      "n_test": 27495,
+      "per_class_recall": {
+        "BENIGN": 0.872522276777596,
+        "DoS GoldenEye": 0.5160938352427714,
+        "DoS Hulk": 0.36479359883615203,
+        "DoS Slowhttptest": 0.0,
+        "DoS slowloris": 0.9959992725950173
+      },
+      "recall::BENIGN": 0.872522276777596,
+      "recall::DoS GoldenEye": 0.5160938352427714,
+      "recall::DoS Hulk": 0.36479359883615203,
+      "recall::DoS Slowhttptest": 0.0,
+      "recall::DoS slowloris": 0.9959992725950173,
+      "test_domain": "cicids2017",
+      "train_domain": "cicids2018",
+      "weighted_f1": 0.48066794090250237
+    },
+    {
+      "accuracy": 0.4840516457537734,
+      "confusion_matrix": [
+        [
+          5058,
+          110,
+          73,
+          2,
+          256
+        ],
+        [
+          3816,
+          1678,
+          3,
+          0,
+          2
+        ],
+        [
+          4163,
+          0,
+          1138,
+          0,
+          198
+        ],
+        [
+          714,
+          5,
+          0,
+          0,
+          4780
+        ],
+        [
+          17,
+          46,
+          1,
+          0,
+          5435
+        ]
+      ],
+      "eval_split": "full target balanced set (frozen train scaler)",
+      "macro_f1": 0.39872276461004424,
+      "model": "RandomForest",
+      "n_test": 27495,
+      "per_class_recall": {
+        "BENIGN": 0.9198036006546645,
+        "DoS GoldenEye": 0.30514639025277324,
+        "DoS Hulk": 0.20694671758501545,
+        "DoS Slowhttptest": 0.0,
+        "DoS slowloris": 0.9883615202764139
+      },
+      "recall::BENIGN": 0.9198036006546645,
+      "recall::DoS GoldenEye": 0.30514639025277324,
+      "recall::DoS Hulk": 0.20694671758501545,
+      "recall::DoS Slowhttptest": 0.0,
+      "recall::DoS slowloris": 0.9883615202764139,
+      "test_domain": "cicids2017",
+      "train_domain": "cicids2018",
+      "weighted_f1": 0.39872276461004424
+    },
+    {
+      "accuracy": 0.48063284233497,
+      "confusion_matrix": [
+        [
+          4969,
+          129,
+          76,
+          4,
+          321
+        ],
+        [
+          3824,
+          1636,
+          3,
+          0,
+          36
+        ],
+        [
+          4165,
+          0,
+          1129,
+          0,
+          205
+        ],
+        [
+          3482,
+          5,
+          0,
+          4,
+          2008
+        ],
+        [
+          13,
+          4,
+          1,
+          4,
+          5477
+        ]
+      ],
+      "eval_split": "full target balanced set (frozen train scaler)",
+      "macro_f1": 0.409862957224878,
+      "model": "LightGBM",
+      "n_test": 27495,
+      "per_class_recall": {
+        "BENIGN": 0.9036188397890526,
+        "DoS GoldenEye": 0.2975086379341699,
+        "DoS Hulk": 0.20531005637388616,
+        "DoS Slowhttptest": 0.0007274049827241316,
+        "DoS slowloris": 0.9959992725950173
+      },
+      "recall::BENIGN": 0.9036188397890526,
+      "recall::DoS GoldenEye": 0.2975086379341699,
+      "recall::DoS Hulk": 0.20531005637388616,
+      "recall::DoS Slowhttptest": 0.0007274049827241316,
+      "recall::DoS slowloris": 0.9959992725950173,
+      "test_domain": "cicids2017",
+      "train_domain": "cicids2018",
+      "weighted_f1": 0.409862957224878
+    }
+  ],
+  "class_names": [
+    "BENIGN",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris"
+  ],
+  "domains": [
+    "cicids2017",
+    "cicids2018"
+  ],
+  "elapsed_seconds": 5.7834402000007685
+}

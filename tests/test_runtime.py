@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from pathlib import Path
+import subprocess
+import sys
 
 import numpy as np
 import pytest
@@ -8,6 +10,21 @@ import yaml
 
 from slowdos_rbf import cli
 from slowdos_rbf.config import PathConfig, load_config
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows PowerShell entry point")
+def test_powershell_forwards_cross_evaluate_output_option(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    if not any((root / ".venv" / path).is_file() for path in ("python.exe", "Scripts/python.exe")):
+        pytest.skip("The PowerShell wrapper requires the project-local environment")
+    result = subprocess.run(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+         str(root / "scripts/run.ps1"), "cross-evaluate", "--out", str(tmp_path / "cross eval"),
+         "--help"],
+        cwd=tmp_path, capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "--config-a" in result.stdout
 
 
 def test_config_root_does_not_depend_on_working_directory(tmp_path, monkeypatch):

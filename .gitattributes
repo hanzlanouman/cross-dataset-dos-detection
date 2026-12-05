@@ -1,0 +1,7 @@
+* text=auto
+# Preserve the bytes of checksummed research outputs on every platform.
+evidence/** -text whitespace=cr-at-eol
+evidence/*.md text=auto
+# Matplotlib writes whitespace inside multiline SVG path data.
+paper/*.svg -whitespace
+*.pdf binary

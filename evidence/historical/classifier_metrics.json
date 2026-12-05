@@ -1,0 +1,332 @@
+{
+  "LightGBM": {
+    "best_params": {
+      "learning_rate": 0.1,
+      "num_leaves": 127,
+      "reg_alpha": 0.0,
+      "reg_lambda": 0.0
+    },
+    "metrics": {
+      "accuracy": 0.9921803964357155,
+      "classification_report": {
+        "BENIGN": {
+          "f1-score": 0.9868001820664543,
+          "precision": 0.9881494986326345,
+          "recall": 0.9854545454545455,
+          "support": 1100.0
+        },
+        "DoS GoldenEye": {
+          "f1-score": 0.9963702359346642,
+          "precision": 0.9936651583710407,
+          "recall": 0.9990900818926297,
+          "support": 1099.0
+        },
+        "DoS Hulk": {
+          "f1-score": 0.9949977262391997,
+          "precision": 0.9954504094631483,
+          "recall": 0.9945454545454545,
+          "support": 1100.0
+        },
+        "DoS Slowhttptest": {
+          "f1-score": 0.9909008189262967,
+          "precision": 0.9918032786885246,
+          "recall": 0.99,
+          "support": 1100.0
+        },
+        "DoS slowloris": {
+          "f1-score": 0.9918181818181818,
+          "precision": 0.9918181818181818,
+          "recall": 0.9918181818181818,
+          "support": 1100.0
+        },
+        "accuracy": 0.9921803964357155,
+        "macro avg": {
+          "f1-score": 0.9921774289969594,
+          "precision": 0.992177305394706,
+          "recall": 0.9921816527421624,
+          "support": 5499.0
+        },
+        "weighted avg": {
+          "f1-score": 0.9921766665297949,
+          "precision": 0.9921770348267889,
+          "recall": 0.9921803964357155,
+          "support": 5499.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1084,
+          6,
+          5,
+          4,
+          1
+        ],
+        [
+          1,
+          1098,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          1094,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          1089,
+          8
+        ],
+        [
+          4,
+          0,
+          0,
+          5,
+          1091
+        ]
+      ],
+      "macro_f1": 0.9921774289969594,
+      "per_class_accuracy": {
+        "BENIGN": 0.9854545454545455,
+        "DoS GoldenEye": 0.9990900818926297,
+        "DoS Hulk": 0.9945454545454545,
+        "DoS Slowhttptest": 0.99,
+        "DoS slowloris": 0.9918181818181818
+      },
+      "specificity": {
+        "BENIGN": 0.9970447829052057,
+        "DoS GoldenEye": 0.9984090909090909,
+        "DoS Hulk": 0.9988633780404638,
+        "DoS Slowhttptest": 0.9979540804728347,
+        "DoS slowloris": 0.9979540804728347
+      },
+      "weighted_f1": 0.9921766665297949
+    },
+    "model": "LightGBM",
+    "model_path": "C:\\PCAP\\ddos_paper\\artifacts\\runs\\jcp-rbf-main\\models\\LightGBM\\model.joblib",
+    "train_seconds": 123.2572697
+  },
+  "RBFNN": {
+    "best_params": null,
+    "metrics": {
+      "accuracy": 0.988907074013457,
+      "classification_report": {
+        "BENIGN": {
+          "f1-score": 0.9822161422708618,
+          "precision": 0.9853613906678865,
+          "recall": 0.9790909090909091,
+          "support": 1100.0
+        },
+        "DoS GoldenEye": {
+          "f1-score": 0.9941203075531434,
+          "precision": 0.9883093525179856,
+          "recall": 1.0,
+          "support": 1099.0
+        },
+        "DoS Hulk": {
+          "f1-score": 0.9913753971856559,
+          "precision": 0.9900271985494107,
+          "recall": 0.9927272727272727,
+          "support": 1100.0
+        },
+        "DoS Slowhttptest": {
+          "f1-score": 0.9881710646041856,
+          "precision": 0.9890710382513661,
+          "recall": 0.9872727272727273,
+          "support": 1100.0
+        },
+        "DoS slowloris": {
+          "f1-score": 0.9886000911992704,
+          "precision": 0.9917657822506862,
+          "recall": 0.9854545454545455,
+          "support": 1100.0
+        },
+        "accuracy": 0.988907074013457,
+        "macro avg": {
+          "f1-score": 0.9888966005626234,
+          "precision": 0.9889069524474671,
+          "recall": 0.9889090909090908,
+          "support": 5499.0
+        },
+        "weighted avg": {
+          "f1-score": 0.9888956506250001,
+          "precision": 0.9889070611217586,
+          "recall": 0.988907074013457,
+          "support": 5499.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1077,
+          7,
+          11,
+          2,
+          3
+        ],
+        [
+          0,
+          1099,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          1092,
+          2,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          1086,
+          6
+        ],
+        [
+          6,
+          2,
+          0,
+          8,
+          1084
+        ]
+      ],
+      "macro_f1": 0.9888966005626234,
+      "per_class_accuracy": {
+        "BENIGN": 0.9790909090909091,
+        "DoS GoldenEye": 1.0,
+        "DoS Hulk": 0.9927272727272727,
+        "DoS Slowhttptest": 0.9872727272727273,
+        "DoS slowloris": 0.9854545454545455
+      },
+      "specificity": {
+        "BENIGN": 0.996362809729484,
+        "DoS GoldenEye": 0.9970454545454546,
+        "DoS Hulk": 0.9974994316890202,
+        "DoS Slowhttptest": 0.997272107297113,
+        "DoS slowloris": 0.9979540804728347
+      },
+      "weighted_f1": 0.9888956506250001
+    },
+    "model": "RBFNN",
+    "model_path": "C:\\PCAP\\ddos_paper\\artifacts\\runs\\jcp-rbf-main\\models\\RBFNN\\model.joblib",
+    "train_seconds": 6.172510799999998
+  },
+  "RandomForest": {
+    "best_params": {
+      "max_depth": 20,
+      "min_samples_split": 2,
+      "n_estimators": 100
+    },
+    "metrics": {
+      "accuracy": 0.9927259501727587,
+      "classification_report": {
+        "BENIGN": {
+          "f1-score": 0.9877439854743532,
+          "precision": 0.986400725294651,
+          "recall": 0.9890909090909091,
+          "support": 1100.0
+        },
+        "DoS GoldenEye": {
+          "f1-score": 0.9977283053157655,
+          "precision": 0.9963702359346642,
+          "recall": 0.9990900818926297,
+          "support": 1099.0
+        },
+        "DoS Hulk": {
+          "f1-score": 0.9954545454545455,
+          "precision": 0.9954545454545455,
+          "recall": 0.9954545454545455,
+          "support": 1100.0
+        },
+        "DoS Slowhttptest": {
+          "f1-score": 0.9904328018223235,
+          "precision": 0.9926940639269406,
+          "recall": 0.9881818181818182,
+          "support": 1100.0
+        },
+        "DoS slowloris": {
+          "f1-score": 0.992269213278763,
+          "precision": 0.9927206551410374,
+          "recall": 0.9918181818181818,
+          "support": 1100.0
+        },
+        "accuracy": 0.9927259501727587,
+        "macro avg": {
+          "f1-score": 0.9927257702691502,
+          "precision": 0.9927280451503678,
+          "recall": 0.9927271072876168,
+          "support": 5499.0
+        },
+        "weighted avg": {
+          "f1-score": 0.9927248605519203,
+          "precision": 0.9927273828134364,
+          "recall": 0.9927259501727587,
+          "support": 5499.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1088,
+          3,
+          4,
+          4,
+          1
+        ],
+        [
+          0,
+          1098,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          1095,
+          0,
+          0
+        ],
+        [
+          5,
+          1,
+          0,
+          1087,
+          7
+        ],
+        [
+          5,
+          0,
+          0,
+          4,
+          1091
+        ]
+      ],
+      "macro_f1": 0.9927257702691502,
+      "per_class_accuracy": {
+        "BENIGN": 0.9890909090909091,
+        "DoS GoldenEye": 0.9990900818926297,
+        "DoS Hulk": 0.9954545454545455,
+        "DoS Slowhttptest": 0.9881818181818182,
+        "DoS slowloris": 0.9918181818181818
+      },
+      "specificity": {
+        "BENIGN": 0.9965901341213912,
+        "DoS GoldenEye": 0.9990909090909091,
+        "DoS Hulk": 0.9988633780404638,
+        "DoS Slowhttptest": 0.9981814048647419,
+        "DoS slowloris": 0.9981814048647419
+      },
+      "weighted_f1": 0.9927248605519203
+    },
+    "model": "RandomForest",
+    "model_path": "C:\\PCAP\\ddos_paper\\artifacts\\runs\\jcp-rbf-main\\models\\RandomForest\\model.joblib",
+    "train_seconds": 109.4644515
+  }
+}

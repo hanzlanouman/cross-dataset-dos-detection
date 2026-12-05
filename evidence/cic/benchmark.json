@@ -1,0 +1,99 @@
+{
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_processors": 16,
+  "schema_bytes": 1617,
+  "edge_bundle_bytes": 37232,
+  "cloud_classifier_bytes": 1708817,
+  "hybrid_bundle_bytes": 37536,
+  "rows": [
+    {
+      "batch": 1,
+      "mode": "always_cloud",
+      "requests_including_local": 400,
+      "median_batch_ms": 19.3596,
+      "p95_batch_ms": 25.482839999999996,
+      "p99_batch_ms": 28.351019999999984,
+      "flows_per_second": 51.99370106710309,
+      "application_bytes_per_flow": 317.0,
+      "escalation": 1.0
+    },
+    {
+      "batch": 1,
+      "mode": "cascade",
+      "requests_including_local": 400,
+      "median_batch_ms": 18.44905,
+      "p95_batch_ms": 24.159164999999973,
+      "p99_batch_ms": 28.580486999999998,
+      "flows_per_second": 60.30689182184426,
+      "application_bytes_per_flow": 41.16,
+      "escalation": 0.84
+    },
+    {
+      "batch": 1,
+      "mode": "gate_before_encoder",
+      "requests_including_local": 400,
+      "median_batch_ms": 1.36625,
+      "p95_batch_ms": 21.43631999999999,
+      "p99_batch_ms": 24.243280999999993,
+      "flows_per_second": 137.81854128652438,
+      "application_bytes_per_flow": 18.0075,
+      "escalation": 0.3675
+    },
+    {
+      "batch": 1,
+      "mode": "local_tree",
+      "requests_including_local": 400,
+      "median_batch_ms": 0.8257000000000001,
+      "p95_batch_ms": 1.3525149999999997,
+      "p99_batch_ms": 1.6758389999999994,
+      "flows_per_second": 1114.6013614298327,
+      "application_bytes_per_flow": 0.0,
+      "escalation": 0.0
+    },
+    {
+      "batch": 128,
+      "mode": "always_cloud",
+      "requests_including_local": 100,
+      "median_batch_ms": 17.31395,
+      "p95_batch_ms": 23.466565,
+      "p99_batch_ms": 24.375125000000004,
+      "flows_per_second": 7102.926566671147,
+      "application_bytes_per_flow": 309.0625,
+      "escalation": 1.0
+    },
+    {
+      "batch": 128,
+      "mode": "cascade",
+      "requests_including_local": 100,
+      "median_batch_ms": 19.58725,
+      "p95_batch_ms": 25.656014999999996,
+      "p99_batch_ms": 31.995514000000004,
+      "flows_per_second": 6421.190248880819,
+      "application_bytes_per_flow": 34.48328125,
+      "escalation": 0.83953125
+    },
+    {
+      "batch": 128,
+      "mode": "gate_before_encoder",
+      "requests_including_local": 100,
+      "median_batch_ms": 17.77525,
+      "p95_batch_ms": 24.177294999999997,
+      "p99_batch_ms": 39.51978400000004,
+      "flows_per_second": 6757.547586729297,
+      "application_bytes_per_flow": 14.563046875,
+      "escalation": 0.353671875
+    },
+    {
+      "batch": 128,
+      "mode": "local_tree",
+      "requests_including_local": 100,
+      "median_batch_ms": 0.7788999999999999,
+      "p95_batch_ms": 1.196745,
+      "p99_batch_ms": 1.4067100000000001,
+      "flows_per_second": 155059.982773805,
+      "application_bytes_per_flow": 0.0,
+      "escalation": 0.0
+    }
+  ]
+}
